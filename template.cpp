@@ -29,6 +29,10 @@ using vpll = vector<pll>;
 #define cNo cout << "NO\n"
 #define cyes cout << "Yes\n"
 #define cno cout << "No\n"
+#define fi first
+#define se second
+#define pb push_back
+#define eb emplace_back
 #define all(x) (x).begin(), (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
 template <typename T>
@@ -68,5 +72,6 @@ vi dy = {1, 0, -1, 0};
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    cout << fixed << setprecision(10);
     
 }

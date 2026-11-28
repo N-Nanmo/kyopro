@@ -1,8 +1,6 @@
 #include <bits/stdc++.h>
-#include <atcoder/all>
 #pragma GCC optimize("O3")
 using namespace std;
-using namespace atcoder;
 using ll = long long;
 using ull = unsigned long long;
 using vi = vector<int>;
@@ -29,6 +27,10 @@ using vpll = vector<pll>;
 #define cNo cout << "NO\n"
 #define cyes cout << "Yes\n"
 #define cno cout << "No\n"
+#define fi first
+#define se second
+#define pb push_back
+#define eb emplace_back
 #define all(x) (x).begin(), (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
 template <typename T>
@@ -68,5 +70,34 @@ vi dy = {1, 0, -1, 0};
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    
+    vi G(3);
+    cin >> G;
+    int N;
+    cin >> N;
+    vvi A(N, vi(3));
+    cin >> A;
+    for(int bit = 1; bit<(1 << N); bit++){
+        vi crr(3, 0);
+        int cnt = 0;
+        for(int i=0; i<N; i++){
+            if(bit & (1 << i)){
+                cnt++;
+                for(int j=0; j<3; j++){
+                    crr[j] += A[i][j];
+                }
+            }
+        }
+        for(int j=0; j<3; j++){
+            crr[j] /= cnt;
+        }
+        bool flag = true;
+        for(int i=0; i<3; i++){
+            if(crr[i] != G[i]) flag = false;
+        }
+        if(flag){
+            cyes;
+            return 0;
+        }
+    }
+    cno;
 }
