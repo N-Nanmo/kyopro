@@ -68,6 +68,7 @@ inline istream& operator >> (istream& is, vector<pair<pair<T,U>, pair<S,V>>>& v)
 const double PI = 3.14159265359;
 vi dx = {0, -1, 0, 1};
 vi dy = {1, 0, -1, 0};
+ll INF = 1e18;
 
 int main() {
     ios::sync_with_stdio(false);
